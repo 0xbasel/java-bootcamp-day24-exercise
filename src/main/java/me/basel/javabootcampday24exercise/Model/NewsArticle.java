@@ -1,5 +1,6 @@
 package me.basel.javabootcampday24exercise.Model;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -34,5 +35,8 @@ public class NewsArticle {
     private String imageUrl;
 
     private boolean isPublished;    // initially false
+
+    @PastOrPresent
+    @JsonFormat(pattern = "yyyy-MM-dd")
     private LocalDate publishDate;  // initially null, until publish
 }
